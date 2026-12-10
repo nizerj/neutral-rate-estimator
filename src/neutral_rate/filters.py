@@ -53,7 +53,8 @@ def hp_filter(
     k_mat[idx, idx + 2] = 1.0
 
     system_matrix = eye + lamb * (k_mat.T @ k_mat)
-    trend = np.linalg.solve(system_matrix, y)
+    y_mean = float(np.mean(y))
+    trend = np.linalg.solve(system_matrix, y - y_mean) + y_mean
     cycle = y - trend
     return trend, cycle
 

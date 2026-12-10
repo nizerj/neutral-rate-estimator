@@ -1,0 +1,1029 @@
+{
+  "metadata": {
+    "n_quarters": 100,
+    "seed": 202,
+    "trend_drift": 0.45,
+    "y_star_shock_std": 0.35,
+    "r_star_shock_std": 0.18,
+    "output_gap_shock_std": 0.65,
+    "inflation_shock_std": 0.55,
+    "policy_shock_std": 0.55,
+    "initial_r_star": 2.0,
+    "regime_shift": 1.4,
+    "regime_midpoint": 0.45,
+    "regime_steepness": 0.18,
+    "inflation_target": 2.0,
+    "start_quarter": "1970Q1",
+    "end_quarter": "1994Q4",
+    "units": {
+      "log_gdp": "100 * ln(real GDP)",
+      "rates_and_inflation": "annualized percentage points",
+      "output_gap": "percentage points"
+    },
+    "regime": "inflation_shock",
+    "regime_name": "Inflation Shock",
+    "description": "Supply-driven inflation surge with elevated macro volatility and aggressive policy tightening."
+  },
+  "records": [
+    {
+      "quarter": "1970Q1",
+      "log_gdp": 900.5805928145327,
+      "core_inflation": 0.4713917356127988,
+      "nominal_rate": 1.0526185360525715,
+      "real_rate": 0.5812268004397727,
+      "true_r_star": 2.0,
+      "true_y_star": 900.6341021238353,
+      "true_output_gap": -0.05350930930267623
+    },
+    {
+      "quarter": "1970Q2",
+      "log_gdp": 901.2862757791465,
+      "core_inflation": 0.10380114888355141,
+      "nominal_rate": 2.8315868604186765,
+      "real_rate": 2.727785711535125,
+      "true_r_star": 2.2312994926942453,
+      "true_y_star": 900.8289333780768,
+      "true_output_gap": 0.45734240106968244
+    },
+    {
+      "quarter": "1970Q3",
+      "log_gdp": 902.3060283064185,
+      "core_inflation": -0.21382409767794586,
+      "nominal_rate": 0.8803605321723832,
+      "real_rate": 1.094184629850329,
+      "true_r_star": 2.12138793797634,
+      "true_y_star": 900.898964107901,
+      "true_output_gap": 1.4070641985175703
+    },
+    {
+      "quarter": "1970Q4",
+      "log_gdp": 902.7862067862875,
+      "core_inflation": 0.10216834662997831,
+      "nominal_rate": 2.9678082011769207,
+      "real_rate": 2.8656398545469424,
+      "true_r_star": 2.2213169874484855,
+      "true_y_star": 901.2082952389968,
+      "true_output_gap": 1.5779115472906746
+    },
+    {
+      "quarter": "1971Q1",
+      "log_gdp": 903.3948275386599,
+      "core_inflation": 1.1452444312587966,
+      "nominal_rate": 4.489502698983688,
+      "real_rate": 3.344258267724891,
+      "true_r_star": 2.1047506251594967,
+      "true_y_star": 901.2548878919083,
+      "true_output_gap": 2.1399396467515803
+    },
+    {
+      "quarter": "1971Q2",
+      "log_gdp": 904.4711883640746,
+      "core_inflation": 1.8879427439329732,
+      "nominal_rate": 5.8106305647835566,
+      "real_rate": 3.9226878208505833,
+      "true_r_star": 2.392418824919234,
+      "true_y_star": 902.2327665011924,
+      "true_output_gap": 2.2384218628822334
+    },
+    {
+      "quarter": "1971Q3",
+      "log_gdp": 905.2569440999348,
+      "core_inflation": 2.436847906521168,
+      "nominal_rate": 6.09309717670742,
+      "real_rate": 3.6562492701862515,
+      "true_r_star": 2.017030314330037,
+      "true_y_star": 902.9907316324926,
+      "true_output_gap": 2.2662124674422044
+    },
+    {
+      "quarter": "1971Q4",
+      "log_gdp": 904.845255480456,
+      "core_inflation": 1.8828513746319064,
+      "nominal_rate": 3.6104689749704035,
+      "real_rate": 1.727617600338497,
+      "true_r_star": 1.9272070566477713,
+      "true_y_star": 903.6639032212863,
+      "true_output_gap": 1.1813522591696335
+    },
+    {
+      "quarter": "1972Q1",
+      "log_gdp": 905.4159914361813,
+      "core_inflation": 1.8940750579592873,
+      "nominal_rate": 3.677839678392244,
+      "real_rate": 1.7837646204329565,
+      "true_r_star": 1.8620739280344438,
+      "true_y_star": 904.6073581402075,
+      "true_output_gap": 0.8086332959738936
+    },
+    {
+      "quarter": "1972Q2",
+      "log_gdp": 905.5150387043714,
+      "core_inflation": 2.027490726878767,
+      "nominal_rate": 4.617628684772448,
+      "real_rate": 2.590137957893681,
+      "true_r_star": 1.9572154394355117,
+      "true_y_star": 904.8468901399822,
+      "true_output_gap": 0.6681485643891294
+    },
+    {
+      "quarter": "1972Q3",
+      "log_gdp": 905.7428904246308,
+      "core_inflation": 3.272135220962198,
+      "nominal_rate": 5.672204447710633,
+      "real_rate": 2.400069226748435,
+      "true_r_star": 1.966039823651795,
+      "true_y_star": 904.8369448049148,
+      "true_output_gap": 0.905945619715993
+    },
+    {
+      "quarter": "1972Q4",
+      "log_gdp": 906.9124989560551,
+      "core_inflation": 3.791923845819784,
+      "nominal_rate": 7.6249030501923345,
+      "real_rate": 3.8329792043725504,
+      "true_r_star": 1.9978228042553152,
+      "true_y_star": 905.4084196756506,
+      "true_output_gap": 1.5040792804044796
+    },
+    {
+      "quarter": "1973Q1",
+      "log_gdp": 907.7980976663658,
+      "core_inflation": 3.4258989474716044,
+      "nominal_rate": 5.805668276177205,
+      "real_rate": 2.379769328705601,
+      "true_r_star": 1.5889396892810914,
+      "true_y_star": 905.9666695317908,
+      "true_output_gap": 1.831428134575088
+    },
+    {
+      "quarter": "1973Q2",
+      "log_gdp": 908.0430996185651,
+      "core_inflation": 3.801552287868172,
+      "nominal_rate": 6.663074413919545,
+      "real_rate": 2.861522126051373,
+      "true_r_star": 1.9491505688337059,
+      "true_y_star": 906.1172367375124,
+      "true_output_gap": 1.925862881052727
+    },
+    {
+      "quarter": "1973Q3",
+      "log_gdp": 907.9132091294196,
+      "core_inflation": 3.6744762594613025,
+      "nominal_rate": 6.938608114214135,
+      "real_rate": 3.264131854752833,
+      "true_r_star": 1.9874491709778903,
+      "true_y_star": 906.7547834811149,
+      "true_output_gap": 1.1584256483045658
+    },
+    {
+      "quarter": "1973Q4",
+      "log_gdp": 907.9516537274759,
+      "core_inflation": 3.2267060808659798,
+      "nominal_rate": 5.478312914622719,
+      "real_rate": 2.251606833756739,
+      "true_r_star": 1.8759118753369837,
+      "true_y_star": 907.7200097437969,
+      "true_output_gap": 0.23164398367896644
+    },
+    {
+      "quarter": "1974Q1",
+      "log_gdp": 908.1609342274967,
+      "core_inflation": 2.727511405402644,
+      "nominal_rate": 5.4618670654995185,
+      "real_rate": 2.7343556600968744,
+      "true_r_star": 2.1280707417821105,
+      "true_y_star": 907.9833500607405,
+      "true_output_gap": 0.17758416675625008
+    },
+    {
+      "quarter": "1974Q2",
+      "log_gdp": 907.8086162011899,
+      "core_inflation": 1.5764832841408811,
+      "nominal_rate": 2.724632062105561,
+      "real_rate": 1.1481487779646797,
+      "true_r_star": 1.9300257363151638,
+      "true_y_star": 908.50148836411,
+      "true_output_gap": -0.6928721629200535
+    },
+    {
+      "quarter": "1974Q3",
+      "log_gdp": 908.1303136547709,
+      "core_inflation": 2.445069733710846,
+      "nominal_rate": 3.4002642760800414,
+      "real_rate": 0.9551945423691954,
+      "true_r_star": 1.9961313256795294,
+      "true_y_star": 909.0719735343008,
+      "true_output_gap": -0.9416598795298807
+    },
+    {
+      "quarter": "1974Q4",
+      "log_gdp": 908.9327799453932,
+      "core_inflation": 2.2406616749023174,
+      "nominal_rate": 4.483476792018589,
+      "real_rate": 2.2428151171162716,
+      "true_r_star": 2.18034729330795,
+      "true_y_star": 909.6920100688214,
+      "true_output_gap": -0.7592301234281598
+    },
+    {
+      "quarter": "1975Q1",
+      "log_gdp": 910.231275794824,
+      "core_inflation": 1.3971244051326586,
+      "nominal_rate": 2.6626074299294213,
+      "real_rate": 1.2654830247967628,
+      "true_r_star": 2.3243165093134985,
+      "true_y_star": 910.5000266878067,
+      "true_output_gap": -0.26875089298267113
+    },
+    {
+      "quarter": "1975Q2",
+      "log_gdp": 911.6338071709542,
+      "core_inflation": 1.2701696201447172,
+      "nominal_rate": 3.3028675479579213,
+      "real_rate": 2.032697927813204,
+      "true_r_star": 2.3740478854901363,
+      "true_y_star": 911.1559951420855,
+      "true_output_gap": 0.4778120288686537
+    },
+    {
+      "quarter": "1975Q3",
+      "log_gdp": 912.0423082235112,
+      "core_inflation": 1.2272955277064856,
+      "nominal_rate": 3.896240158361027,
+      "real_rate": 2.6689446306545417,
+      "true_r_star": 2.3645712791581013,
+      "true_y_star": 912.0958760336151,
+      "true_output_gap": -0.053567810103871016
+    },
+    {
+      "quarter": "1975Q4",
+      "log_gdp": 912.4422479511172,
+      "core_inflation": 1.33607946729541,
+      "nominal_rate": 4.1265922919952915,
+      "real_rate": 2.7905128246998814,
+      "true_r_star": 2.1905741729798414,
+      "true_y_star": 912.2622847918906,
+      "true_output_gap": 0.17996315922663175
+    },
+    {
+      "quarter": "1976Q1",
+      "log_gdp": 911.4590974466151,
+      "core_inflation": 1.276857035170299,
+      "nominal_rate": 2.4935384195092376,
+      "real_rate": 1.2166813843389386,
+      "true_r_star": 2.259439083910413,
+      "true_y_star": 912.547044120277,
+      "true_output_gap": -1.0879466736618113
+    },
+    {
+      "quarter": "1976Q2",
+      "log_gdp": 911.7261178162066,
+      "core_inflation": 2.2002202498349708,
+      "nominal_rate": 3.5293875926391287,
+      "real_rate": 1.329167342804158,
+      "true_r_star": 2.0379780486066865,
+      "true_y_star": 913.2839449025013,
+      "true_output_gap": -1.55782708629466
+    },
+    {
+      "quarter": "1976Q3",
+      "log_gdp": 912.8499337139599,
+      "core_inflation": 0.9552522720715163,
+      "nominal_rate": 2.4570055130098014,
+      "real_rate": 1.5017532409382852,
+      "true_r_star": 2.23986710733296,
+      "true_y_star": 913.5790942376993,
+      "true_output_gap": -0.7291605237394377
+    },
+    {
+      "quarter": "1976Q4",
+      "log_gdp": 913.420604778343,
+      "core_inflation": 1.9171172743439127,
+      "nominal_rate": 4.622921073741688,
+      "real_rate": 2.7058037993977755,
+      "true_r_star": 2.4076910892719354,
+      "true_y_star": 913.8331427262722,
+      "true_output_gap": -0.41253794792921933
+    },
+    {
+      "quarter": "1977Q1",
+      "log_gdp": 914.2672464646479,
+      "core_inflation": 2.215444306777119,
+      "nominal_rate": 5.490647090141848,
+      "real_rate": 3.275202783364729,
+      "true_r_star": 2.4251681343838993,
+      "true_y_star": 914.2672209282351,
+      "true_output_gap": 2.5536412755655657e-05
+    },
+    {
+      "quarter": "1977Q2",
+      "log_gdp": 916.4778101587076,
+      "core_inflation": 3.2982034782148695,
+      "nominal_rate": 6.4868315752808705,
+      "real_rate": 3.188628097066001,
+      "true_r_star": 2.096911368841209,
+      "true_y_star": 914.8405083841548,
+      "true_output_gap": 1.6373017745528007
+    },
+    {
+      "quarter": "1977Q3",
+      "log_gdp": 916.7069351350353,
+      "core_inflation": 3.697563470045672,
+      "nominal_rate": 7.033936306145261,
+      "real_rate": 3.336372836099589,
+      "true_r_star": 2.232581819605463,
+      "true_y_star": 915.1163214049898,
+      "true_output_gap": 1.5906137300455823
+    },
+    {
+      "quarter": "1977Q4",
+      "log_gdp": 916.8017936538014,
+      "core_inflation": 3.887496297514298,
+      "nominal_rate": 7.093377326508027,
+      "real_rate": 3.205881028993729,
+      "true_r_star": 2.369572986906817,
+      "true_y_star": 915.7739259654176,
+      "true_output_gap": 1.027867688383775
+    },
+    {
+      "quarter": "1978Q1",
+      "log_gdp": 915.9076219851214,
+      "core_inflation": 4.722078288409726,
+      "nominal_rate": 7.567563238975147,
+      "real_rate": 2.845484950565421,
+      "true_r_star": 2.199614793272159,
+      "true_y_star": 916.7095769751542,
+      "true_output_gap": -0.8019549900327129
+    },
+    {
+      "quarter": "1978Q2",
+      "log_gdp": 915.4124211787417,
+      "core_inflation": 6.205121747125421,
+      "nominal_rate": 10.315619558066219,
+      "real_rate": 4.110497810940798,
+      "true_r_star": 2.1533297169200956,
+      "true_y_star": 916.5350037378504,
+      "true_output_gap": -1.1225825591086434
+    },
+    {
+      "quarter": "1978Q3",
+      "log_gdp": 915.7895231708142,
+      "core_inflation": 5.457842717722876,
+      "nominal_rate": 8.110516190241315,
+      "real_rate": 2.6526734725184387,
+      "true_r_star": 2.2119644297981598,
+      "true_y_star": 916.1846419130901,
+      "true_output_gap": -0.39511874227590815
+    },
+    {
+      "quarter": "1978Q4",
+      "log_gdp": 916.876067834954,
+      "core_inflation": 6.165903328358538,
+      "nominal_rate": 9.581670767541748,
+      "real_rate": 3.4157674391832105,
+      "true_r_star": 2.374432437186888,
+      "true_y_star": 916.8981753229543,
+      "true_output_gap": -0.022107488000354475
+    },
+    {
+      "quarter": "1979Q1",
+      "log_gdp": 917.0767817812718,
+      "core_inflation": 7.138386077782396,
+      "nominal_rate": 10.587669058979742,
+      "real_rate": 3.4492829811973458,
+      "true_r_star": 2.3476421443458104,
+      "true_y_star": 917.0694607002811,
+      "true_output_gap": 0.007321080990781395
+    },
+    {
+      "quarter": "1979Q2",
+      "log_gdp": 919.8131875953447,
+      "core_inflation": 7.312810643964428,
+      "nominal_rate": 12.586287546655011,
+      "real_rate": 5.273476902690583,
+      "true_r_star": 2.242803080938012,
+      "true_y_star": 918.0291792496974,
+      "true_output_gap": 1.7840083456472433
+    },
+    {
+      "quarter": "1979Q3",
+      "log_gdp": 921.1943402265051,
+      "core_inflation": 7.33876030113007,
+      "nominal_rate": 13.044658931094125,
+      "real_rate": 5.705898629964055,
+      "true_r_star": 2.1981785938414062,
+      "true_y_star": 919.4834761168145,
+      "true_output_gap": 1.7108641096905954
+    },
+    {
+      "quarter": "1979Q4",
+      "log_gdp": 920.8690468111554,
+      "core_inflation": 8.454900200986371,
+      "nominal_rate": 13.63467305596232,
+      "real_rate": 5.179772854975949,
+      "true_r_star": 2.07518365536736,
+      "true_y_star": 919.8838616382034,
+      "true_output_gap": 0.9851851729520115
+    },
+    {
+      "quarter": "1980Q1",
+      "log_gdp": 920.4007765923161,
+      "core_inflation": 7.93766024638494,
+      "nominal_rate": 12.494344435282642,
+      "real_rate": 4.556684188897702,
+      "true_r_star": 2.4493727618176364,
+      "true_y_star": 920.1995990128294,
+      "true_output_gap": 0.2011775794867415
+    },
+    {
+      "quarter": "1980Q2",
+      "log_gdp": 919.5987318505414,
+      "core_inflation": 7.722091144343226,
+      "nominal_rate": 12.638396703616209,
+      "real_rate": 4.916305559272983,
+      "true_r_star": 2.8384478413479473,
+      "true_y_star": 920.6471645278268,
+      "true_output_gap": -1.0484326772853927
+    },
+    {
+      "quarter": "1980Q3",
+      "log_gdp": 920.1164317750187,
+      "core_inflation": 6.889410773377975,
+      "nominal_rate": 11.196945783488944,
+      "real_rate": 4.3075350101109695,
+      "true_r_star": 2.533224176880886,
+      "true_y_star": 921.1957117023588,
+      "true_output_gap": -1.079279927340196
+    },
+    {
+      "quarter": "1980Q4",
+      "log_gdp": 921.3076076549941,
+      "core_inflation": 6.277076707894759,
+      "nominal_rate": 10.958894520796624,
+      "real_rate": 4.6818178129018655,
+      "true_r_star": 2.5267890711176513,
+      "true_y_star": 921.6298294288547,
+      "true_output_gap": -0.32222177386062756
+    },
+    {
+      "quarter": "1981Q1",
+      "log_gdp": 922.1357442693047,
+      "core_inflation": 5.182973933847369,
+      "nominal_rate": 9.649051095492672,
+      "real_rate": 4.466077161645303,
+      "true_r_star": 2.8729730983942985,
+      "true_y_star": 921.7635016023717,
+      "true_output_gap": 0.3722426669330832
+    },
+    {
+      "quarter": "1981Q2",
+      "log_gdp": 923.2102779856822,
+      "core_inflation": 4.164600287647148,
+      "nominal_rate": 8.101660744646546,
+      "real_rate": 3.937060456999398,
+      "true_r_star": 3.1906304962499537,
+      "true_y_star": 922.3584959774365,
+      "true_output_gap": 0.8517820082456393
+    },
+    {
+      "quarter": "1981Q3",
+      "log_gdp": 922.3811686924968,
+      "core_inflation": 4.395298524005551,
+      "nominal_rate": 9.285617022595325,
+      "real_rate": 4.890318498589774,
+      "true_r_star": 3.6091459057824484,
+      "true_y_star": 922.1018025227389,
+      "true_output_gap": 0.27936616975781453
+    },
+    {
+      "quarter": "1981Q4",
+      "log_gdp": 922.2518384131218,
+      "core_inflation": 3.814019933572169,
+      "nominal_rate": 9.16270157127341,
+      "real_rate": 5.34868163770124,
+      "true_r_star": 3.898882972610415,
+      "true_y_star": 922.6894712651746,
+      "true_output_gap": -0.4376328520527823
+    },
+    {
+      "quarter": "1982Q1",
+      "log_gdp": 924.2079184695442,
+      "core_inflation": 3.569345948139784,
+      "nominal_rate": 8.256498040468994,
+      "real_rate": 4.68715209232921,
+      "true_r_star": 4.043651296474721,
+      "true_y_star": 923.1746437264572,
+      "true_output_gap": 1.0332747430869689
+    },
+    {
+      "quarter": "1982Q2",
+      "log_gdp": 924.5227018734116,
+      "core_inflation": 2.68427867994081,
+      "nominal_rate": 7.423753229600955,
+      "real_rate": 4.7394745496601445,
+      "true_r_star": 4.157113132064259,
+      "true_y_star": 924.0825282476501,
+      "true_output_gap": 0.44017362576152264
+    },
+    {
+      "quarter": "1982Q3",
+      "log_gdp": 923.7869992576891,
+      "core_inflation": 3.1007613566891443,
+      "nominal_rate": 7.7655768143404105,
+      "real_rate": 4.664815457651266,
+      "true_r_star": 4.462390395376384,
+      "true_y_star": 924.5897005723056,
+      "true_output_gap": -0.8027013146165084
+    },
+    {
+      "quarter": "1982Q4",
+      "log_gdp": 924.0994538290998,
+      "core_inflation": 3.416916905546575,
+      "nominal_rate": 8.1720309421287,
+      "real_rate": 4.755114036582125,
+      "true_r_star": 4.5939145780118125,
+      "true_y_star": 925.2095787413588,
+      "true_output_gap": -1.1101249122589683
+    },
+    {
+      "quarter": "1983Q1",
+      "log_gdp": 923.3164666882814,
+      "core_inflation": 2.951439211706898,
+      "nominal_rate": 5.50846346252947,
+      "real_rate": 2.557024250822572,
+      "true_r_star": 4.344966489288841,
+      "true_y_star": 925.3283565891422,
+      "true_output_gap": -2.011889900860828
+    },
+    {
+      "quarter": "1983Q2",
+      "log_gdp": 923.3545932908197,
+      "core_inflation": 1.4961255139168375,
+      "nominal_rate": 5.195980875991552,
+      "real_rate": 3.6998553620747145,
+      "true_r_star": 4.414273166032482,
+      "true_y_star": 925.839423381485,
+      "true_output_gap": -2.4848300906652736
+    },
+    {
+      "quarter": "1983Q3",
+      "log_gdp": 923.5062405233813,
+      "core_inflation": 1.681079379676222,
+      "nominal_rate": 3.9371935112855634,
+      "real_rate": 2.2561141316093414,
+      "true_r_star": 4.132640724192812,
+      "true_y_star": 926.5613709405619,
+      "true_output_gap": -3.0551304171806586
+    },
+    {
+      "quarter": "1983Q4",
+      "log_gdp": 924.1736432069129,
+      "core_inflation": 0.3865216645775845,
+      "nominal_rate": 2.549074568843321,
+      "real_rate": 2.1625529042657363,
+      "true_r_star": 4.314421257853549,
+      "true_y_star": 927.3687276834028,
+      "true_output_gap": -3.1950844764899635
+    },
+    {
+      "quarter": "1984Q1",
+      "log_gdp": 925.348746622475,
+      "core_inflation": 0.656403871030798,
+      "nominal_rate": 2.298538818066131,
+      "real_rate": 1.642134947035333,
+      "true_r_star": 4.404530618894145,
+      "true_y_star": 927.860279842974,
+      "true_output_gap": -2.511533220498968
+    },
+    {
+      "quarter": "1984Q2",
+      "log_gdp": 927.8887754370145,
+      "core_inflation": 1.1053904400762864,
+      "nominal_rate": 4.074449099949679,
+      "real_rate": 2.969058659873393,
+      "true_r_star": 4.406293607348216,
+      "true_y_star": 928.8651678554944,
+      "true_output_gap": -0.9763924184799535
+    },
+    {
+      "quarter": "1984Q3",
+      "log_gdp": 929.7451969317342,
+      "core_inflation": 0.5010090430987827,
+      "nominal_rate": 3.3537778582701585,
+      "real_rate": 2.852768815171376,
+      "true_r_star": 4.478496810245365,
+      "true_y_star": 929.761585590839,
+      "true_output_gap": -0.01638865910479391
+    },
+    {
+      "quarter": "1984Q4",
+      "log_gdp": 931.0195124989472,
+      "core_inflation": 0.5379660793839152,
+      "nominal_rate": 4.3210451634050555,
+      "real_rate": 3.78307908402114,
+      "true_r_star": 4.188830760814968,
+      "true_y_star": 929.9833782032399,
+      "true_output_gap": 1.0361342957072393
+    },
+    {
+      "quarter": "1985Q1",
+      "log_gdp": 930.5657185864218,
+      "core_inflation": 0.34626606065059085,
+      "nominal_rate": 4.395455629994544,
+      "real_rate": 4.049189569343953,
+      "true_r_star": 4.114412213428211,
+      "true_y_star": 929.5696875846672,
+      "true_output_gap": 0.9960310017545599
+    },
+    {
+      "quarter": "1985Q2",
+      "log_gdp": 928.7190601904781,
+      "core_inflation": 0.4844552251508856,
+      "nominal_rate": 3.4738936216959178,
+      "real_rate": 2.989438396545032,
+      "true_r_star": 4.022266477607331,
+      "true_y_star": 929.63554125728,
+      "true_output_gap": -0.9164810668018617
+    },
+    {
+      "quarter": "1985Q3",
+      "log_gdp": 928.3797278862463,
+      "core_inflation": -0.03134997659948369,
+      "nominal_rate": 2.4836703724619595,
+      "real_rate": 2.515020349061443,
+      "true_r_star": 4.052577206849702,
+      "true_y_star": 930.1094627296949,
+      "true_output_gap": -1.7297348434486068
+    },
+    {
+      "quarter": "1985Q4",
+      "log_gdp": 928.0190841166518,
+      "core_inflation": -0.679165403309027,
+      "nominal_rate": 1.2332783735378863,
+      "real_rate": 1.9124437768469131,
+      "true_r_star": 4.025788775556275,
+      "true_y_star": 930.615224952254,
+      "true_output_gap": -2.596140835602176
+    },
+    {
+      "quarter": "1986Q1",
+      "log_gdp": 928.9897024493181,
+      "core_inflation": -1.3154264798169342,
+      "nominal_rate": 0.8979950188785599,
+      "real_rate": 2.213421498695494,
+      "true_r_star": 4.0673119824859425,
+      "true_y_star": 930.9624961359642,
+      "true_output_gap": -1.9727936866460785
+    },
+    {
+      "quarter": "1986Q2",
+      "log_gdp": 930.4335304712772,
+      "core_inflation": -0.34123705624651146,
+      "nominal_rate": 2.4830197573419577,
+      "real_rate": 2.824256813588469,
+      "true_r_star": 4.116055377349496,
+      "true_y_star": 931.2654658724864,
+      "true_output_gap": -0.8319354012091968
+    },
+    {
+      "quarter": "1986Q3",
+      "log_gdp": 931.4054587543117,
+      "core_inflation": 0.28030978662670347,
+      "nominal_rate": 3.46051068027913,
+      "real_rate": 3.180200893652427,
+      "true_r_star": 3.8735151604261557,
+      "true_y_star": 931.9426919211884,
+      "true_output_gap": -0.5372331668767051
+    },
+    {
+      "quarter": "1986Q4",
+      "log_gdp": 931.830254155223,
+      "core_inflation": 1.2778852964470993,
+      "nominal_rate": 3.9439647876732407,
+      "real_rate": 2.6660794912261414,
+      "true_r_star": 3.658455108850972,
+      "true_y_star": 932.1868171116415,
+      "true_output_gap": -0.3565629564185351
+    },
+    {
+      "quarter": "1987Q1",
+      "log_gdp": 932.1866321735906,
+      "core_inflation": 1.2310728582054367,
+      "nominal_rate": 5.156345526562785,
+      "real_rate": 3.9252726683573487,
+      "true_r_star": 3.866201782493013,
+      "true_y_star": 931.8922414735214,
+      "true_output_gap": 0.29439070006925294
+    },
+    {
+      "quarter": "1987Q2",
+      "log_gdp": 933.4311155433953,
+      "core_inflation": 2.2470292474908597,
+      "nominal_rate": 6.145572038831838,
+      "real_rate": 3.898542791340978,
+      "true_r_star": 3.7183394788943094,
+      "true_y_star": 932.2336205838601,
+      "true_output_gap": 1.1974949595352073
+    },
+    {
+      "quarter": "1987Q3",
+      "log_gdp": 933.796958147096,
+      "core_inflation": 1.6583788412171627,
+      "nominal_rate": 5.4679439815066955,
+      "real_rate": 3.809565140289533,
+      "true_r_star": 3.6918846803594456,
+      "true_y_star": 933.0399393701997,
+      "true_output_gap": 0.7570187768962691
+    },
+    {
+      "quarter": "1987Q4",
+      "log_gdp": 934.2476892246646,
+      "core_inflation": 1.8167798780480684,
+      "nominal_rate": 4.648759972184829,
+      "real_rate": 2.8319800941367603,
+      "true_r_star": 3.8391184561173013,
+      "true_y_star": 933.1921399409567,
+      "true_output_gap": 1.0555492837078062
+    },
+    {
+      "quarter": "1988Q1",
+      "log_gdp": 934.6511624880793,
+      "core_inflation": 1.8765621194455928,
+      "nominal_rate": 5.627239019097383,
+      "real_rate": 3.75067689965179,
+      "true_r_star": 3.7821450747258485,
+      "true_y_star": 933.8660222589042,
+      "true_output_gap": 0.7851402291751587
+    },
+    {
+      "quarter": "1988Q2",
+      "log_gdp": 935.6389406150661,
+      "core_inflation": 1.3822334679116932,
+      "nominal_rate": 6.029610463450651,
+      "real_rate": 4.6473769955389574,
+      "true_r_star": 4.174777388496951,
+      "true_y_star": 934.5173591093906,
+      "true_output_gap": 1.1215815056755223
+    },
+    {
+      "quarter": "1988Q3",
+      "log_gdp": 934.1835093760457,
+      "core_inflation": 1.2204919866938644,
+      "nominal_rate": 4.439999961509478,
+      "real_rate": 3.2195079748156132,
+      "true_r_star": 4.01181660433855,
+      "true_y_star": 934.9616587999624,
+      "true_output_gap": -0.7781494239167713
+    },
+    {
+      "quarter": "1988Q4",
+      "log_gdp": 934.1265576443985,
+      "core_inflation": 0.5761943739774177,
+      "nominal_rate": 2.615971317537647,
+      "real_rate": 2.0397769435602293,
+      "true_r_star": 3.903733120274375,
+      "true_y_star": 935.5547429450619,
+      "true_output_gap": -1.4281853006633276
+    },
+    {
+      "quarter": "1989Q1",
+      "log_gdp": 934.7889865049889,
+      "core_inflation": 0.7443454776761976,
+      "nominal_rate": 3.783082592551234,
+      "real_rate": 3.0387371148750364,
+      "true_r_star": 3.54183753778298,
+      "true_y_star": 935.6836089932386,
+      "true_output_gap": -0.8946224882496995
+    },
+    {
+      "quarter": "1989Q2",
+      "log_gdp": 934.820420499345,
+      "core_inflation": 0.5181428659926476,
+      "nominal_rate": 2.2349728699233666,
+      "real_rate": 1.7168300039307192,
+      "true_r_star": 3.694371692788905,
+      "true_y_star": 936.1547109952253,
+      "true_output_gap": -1.3342904958802837
+    },
+    {
+      "quarter": "1989Q3",
+      "log_gdp": 934.5131265903628,
+      "core_inflation": 0.9144094957489663,
+      "nominal_rate": 2.8470451544590567,
+      "real_rate": 1.9326356587100904,
+      "true_r_star": 3.625588177187938,
+      "true_y_star": 937.1297973849817,
+      "true_output_gap": -2.6166707946187704
+    },
+    {
+      "quarter": "1989Q4",
+      "log_gdp": 934.4146425910757,
+      "core_inflation": 0.9515419801791031,
+      "nominal_rate": 2.8561183263511443,
+      "real_rate": 1.9045763461720413,
+      "true_r_star": 3.7371884341049975,
+      "true_y_star": 937.5531621351972,
+      "true_output_gap": -3.138519544121525
+    },
+    {
+      "quarter": "1990Q1",
+      "log_gdp": 934.9183303873123,
+      "core_inflation": 0.6087943563813811,
+      "nominal_rate": 2.4867513161391046,
+      "real_rate": 1.8779569597577235,
+      "true_r_star": 3.830430871528512,
+      "true_y_star": 937.6173445408315,
+      "true_output_gap": -2.6990141535191996
+    },
+    {
+      "quarter": "1990Q2",
+      "log_gdp": 937.0311365759218,
+      "core_inflation": 0.14121979543697533,
+      "nominal_rate": 3.504249985121313,
+      "real_rate": 3.3630301896843378,
+      "true_r_star": 4.27024808915174,
+      "true_y_star": 938.5796638237625,
+      "true_output_gap": -1.5485272478407555
+    },
+    {
+      "quarter": "1990Q3",
+      "log_gdp": 938.1448808070418,
+      "core_inflation": 0.20292856242323912,
+      "nominal_rate": 3.026399642284786,
+      "real_rate": 2.8234710798615468,
+      "true_r_star": 4.370591911732363,
+      "true_y_star": 938.5531659469987,
+      "true_output_gap": -0.40828513995684246
+    },
+    {
+      "quarter": "1990Q4",
+      "log_gdp": 939.8008676955652,
+      "core_inflation": 1.0530490407972204,
+      "nominal_rate": 5.725640490485412,
+      "real_rate": 4.672591449688191,
+      "true_r_star": 4.2973073076157915,
+      "true_y_star": 939.5814085211085,
+      "true_output_gap": 0.21945917445665042
+    },
+    {
+      "quarter": "1991Q1",
+      "log_gdp": 939.3767408674828,
+      "core_inflation": 1.4418638054075372,
+      "nominal_rate": 5.796872985705529,
+      "real_rate": 4.355009180297992,
+      "true_r_star": 4.2161343785506835,
+      "true_y_star": 940.0647233896569,
+      "true_output_gap": -0.6879825221741624
+    },
+    {
+      "quarter": "1991Q2",
+      "log_gdp": 939.105750702654,
+      "core_inflation": 1.262145802990288,
+      "nominal_rate": 4.805446449872947,
+      "real_rate": 3.543300646882659,
+      "true_r_star": 4.360133782590314,
+      "true_y_star": 940.7310467348385,
+      "true_output_gap": -1.6252960321845409
+    },
+    {
+      "quarter": "1991Q3",
+      "log_gdp": 940.083519031941,
+      "core_inflation": 1.0347958875347825,
+      "nominal_rate": 4.371140230889289,
+      "real_rate": 3.336344343354506,
+      "true_r_star": 4.018323833124851,
+      "true_y_star": 941.304898165268,
+      "true_output_gap": -1.2213791333269637
+    },
+    {
+      "quarter": "1991Q4",
+      "log_gdp": 941.555703421225,
+      "core_inflation": 2.08153405623122,
+      "nominal_rate": 5.560501362631392,
+      "real_rate": 3.478967306400172,
+      "true_r_star": 3.928671329398051,
+      "true_y_star": 941.7620267433393,
+      "true_output_gap": -0.20632332211441073
+    },
+    {
+      "quarter": "1992Q1",
+      "log_gdp": 942.8604467311844,
+      "core_inflation": 1.8006352231097473,
+      "nominal_rate": 5.036517412740352,
+      "real_rate": 3.2358821896306047,
+      "true_r_star": 3.6527893729850116,
+      "true_y_star": 942.589477165273,
+      "true_output_gap": 0.27096956591134436
+    },
+    {
+      "quarter": "1992Q2",
+      "log_gdp": 944.6917114762749,
+      "core_inflation": 1.7528835986713243,
+      "nominal_rate": 6.081494070154271,
+      "real_rate": 4.328610471482946,
+      "true_r_star": 3.4794441547168713,
+      "true_y_star": 943.0124958175472,
+      "true_output_gap": 1.6792156587277085
+    },
+    {
+      "quarter": "1992Q3",
+      "log_gdp": 944.4738541022807,
+      "core_inflation": 2.445507883785732,
+      "nominal_rate": 7.031957533758475,
+      "real_rate": 4.586449649972743,
+      "true_r_star": 3.6955088269829073,
+      "true_y_star": 943.1764052746648,
+      "true_output_gap": 1.297448827615907
+    },
+    {
+      "quarter": "1992Q4",
+      "log_gdp": 944.4339818784318,
+      "core_inflation": 2.275022287927752,
+      "nominal_rate": 6.891294901930863,
+      "real_rate": 4.61627261400311,
+      "true_r_star": 3.53199883492572,
+      "true_y_star": 943.6420988790902,
+      "true_output_gap": 0.7918829993416076
+    },
+    {
+      "quarter": "1993Q1",
+      "log_gdp": 943.9279144970844,
+      "core_inflation": 1.5438698941009072,
+      "nominal_rate": 4.808503123742397,
+      "real_rate": 3.2646332296414897,
+      "true_r_star": 3.451068229948507,
+      "true_y_star": 943.4814084203849,
+      "true_output_gap": 0.44650607669946807
+    },
+    {
+      "quarter": "1993Q2",
+      "log_gdp": 944.0097936111109,
+      "core_inflation": 1.2964584529926493,
+      "nominal_rate": 4.992294692217232,
+      "real_rate": 3.695836239224583,
+      "true_r_star": 3.602133294102881,
+      "true_y_star": 943.8813073548224,
+      "true_output_gap": 0.12848625628854002
+    },
+    {
+      "quarter": "1993Q3",
+      "log_gdp": 942.8171040588022,
+      "core_inflation": 1.2850666402845625,
+      "nominal_rate": 3.247979213967796,
+      "real_rate": 1.9629125736832334,
+      "true_r_star": 3.325265750946756,
+      "true_y_star": 943.7112261034891,
+      "true_output_gap": -0.89412204468696
+    },
+    {
+      "quarter": "1993Q4",
+      "log_gdp": 942.4030367093116,
+      "core_inflation": 1.299296178722003,
+      "nominal_rate": 4.00383366712333,
+      "real_rate": 2.704537488401327,
+      "true_r_star": 3.3463906873388716,
+      "true_y_star": 944.1697138349294,
+      "true_output_gap": -1.7666771256179423
+    },
+    {
+      "quarter": "1994Q1",
+      "log_gdp": 943.2389106514219,
+      "core_inflation": 1.0723411331608776,
+      "nominal_rate": 3.5055026172083177,
+      "real_rate": 2.43316148404744,
+      "true_r_star": 3.130705984649309,
+      "true_y_star": 944.8750257547499,
+      "true_output_gap": -1.6361151033280774
+    },
+    {
+      "quarter": "1994Q2",
+      "log_gdp": 944.606344184136,
+      "core_inflation": 0.5276818986707228,
+      "nominal_rate": 3.1174823414826003,
+      "real_rate": 2.5898004428118773,
+      "true_r_star": 3.166676329477736,
+      "true_y_star": 945.5512579425523,
+      "true_output_gap": -0.9449137584163287
+    },
+    {
+      "quarter": "1994Q3",
+      "log_gdp": 946.6432650697511,
+      "core_inflation": 0.8242011276574983,
+      "nominal_rate": 3.2075805557350123,
+      "real_rate": 2.383379428077514,
+      "true_r_star": 3.0856917447799166,
+      "true_y_star": 945.9533433797467,
+      "true_output_gap": 0.6899216900044917
+    },
+    {
+      "quarter": "1994Q4",
+      "log_gdp": 946.6929563688777,
+      "core_inflation": 1.6307849906131096,
+      "nominal_rate": 4.5899646185814005,
+      "real_rate": 2.959179627968291,
+      "true_r_star": 3.267606131605595,
+      "true_y_star": 945.4605454384749,
+      "true_output_gap": 1.232410930402806
+    }
+  ]
+}

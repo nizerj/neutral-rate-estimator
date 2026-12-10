@@ -127,3 +127,60 @@ def test_unknown_route_returns_404(running_server: str) -> None:
     with pytest.raises(urllib.error.HTTPError) as exc_info:
         urllib.request.urlopen(req)
     assert exc_info.value.code == 404
+
+
+def test_root_workbench_has_zero_cdn_and_milestone2_panels(running_server: str) -> None:
+    with urllib.request.urlopen(f"{running_server}/") as resp:
+        assert resp.status == 200
+        html = resp.read().decode("utf-8")
+
+    assert "https://" not in html
+    assert "<script src=" not in html
+    assert '<link rel="stylesheet"' not in html
+
+    for element_id in (
+        'id="chart-rstar"',
+        'id="chart-gap"',
+        'id="chart-taylor"',
+        'id="chart-innov"',
+        'id="chart-acf"',
+        'id="ro-date"',
+        'id="ro-obs"',
+        'id="ro-smooth"',
+        'id="ro-ci"',
+        'id="ro-taylor"',
+        'id="metric-snr"',
+        'id="metric-mle-ll"',
+        'id="metric-lb"',
+        'id="metric-jb"',
+        'id="btn-mle"',
+    ):
+        assert element_id in html
+
+
+def test_api_mle_and_extended_series_payload(running_server: str) -> None:
+    with urllib.request.urlopen(f"{running_server}/api/estimate?lamb=1600&q=0.04&r=0.35&seed=42") as resp:
+        assert resp.status == 200
+        payload = json.loads(resp.read().decode("utf-8"))
+
+    for key in (
+        "real_rate_hp_trend",
+        "smoothed_r_star",
+        "smoothed_r_star_lower",
+        "smoothed_r_star_upper",
+        "taylor_nominal_rate",
+        "taylor_policy_gap",
+        "standardized_innovations",
+    ):
+        assert len(payload["series"][key]) == 120
+
+    assert len(payload["residual_diagnostics"]["acf"]) == 13
+    assert payload["mle"]["local_level"]["signal_to_noise"] > 0.0
+
+    with urllib.request.urlopen(f"{running_server}/api/mle?lamb=1600&seed=42") as mle_resp:
+        assert mle_resp.status == 200
+        mle_payload = json.loads(mle_resp.read().decode("utf-8"))
+
+    assert mle_payload["params"]["seed"] == 42
+    assert mle_payload["params"]["q"] >= 0.0
+    assert mle_payload["params"]["r"] > 0.0

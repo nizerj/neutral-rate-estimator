@@ -1,6 +1,7 @@
 """Unobserved-components macroeconomic filtering and neutral rate estimation."""
 
 from neutral_rate.diagnostics import (
+    CSV_COLUMNS,
     JarqueBeraResult,
     LjungBoxResult,
     ResidualDiagnostics,
@@ -9,6 +10,7 @@ from neutral_rate.diagnostics import (
     build_estimate_payload,
     compute_diagnostics,
     compute_residual_diagnostics,
+    format_estimate_csv,
     jarque_bera,
     lag1_autocorrelation,
     ljung_box_q,
@@ -33,15 +35,23 @@ from neutral_rate.filters import (
 )
 from neutral_rate.synthetic import (
     DEFAULT_FIXTURE_PATH,
+    FIXTURES_DIR,
+    REGIME_SPECS,
     MacroRecord,
     MacroSeries,
+    generate_playground_series,
+    generate_regime_fixtures,
     generate_synthetic_macro,
+    list_regimes,
     load_fixture,
+    load_regime_fixture,
     save_fixture,
 )
 
 __all__ = [
+    "CSV_COLUMNS",
     "DEFAULT_FIXTURE_PATH",
+    "FIXTURES_DIR",
     "JarqueBeraResult",
     "KalmanFilterResult",
     "LjungBoxResult",
@@ -53,6 +63,7 @@ __all__ = [
     "LocalLinearTrendResult",
     "MacroRecord",
     "MacroSeries",
+    "REGIME_SPECS",
     "RTSSmootherResult",
     "ResidualDiagnostics",
     "TaylorRuleResult",
@@ -60,12 +71,17 @@ __all__ = [
     "build_estimate_payload",
     "compute_diagnostics",
     "compute_residual_diagnostics",
+    "format_estimate_csv",
+    "generate_playground_series",
+    "generate_regime_fixtures",
     "generate_synthetic_macro",
     "hp_filter",
     "jarque_bera",
     "lag1_autocorrelation",
+    "list_regimes",
     "ljung_box_q",
     "load_fixture",
+    "load_regime_fixture",
     "mae",
     "optimize_llt_mle",
     "optimize_local_level_mle",

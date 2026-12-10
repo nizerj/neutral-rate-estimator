@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import csv
 from dataclasses import dataclass
+import io
 import math
 from typing import Any, Iterable
 
@@ -478,6 +480,7 @@ def build_estimate_payload(
 ) -> dict[str, Any]:
     """Run HP + Kalman filter/RTS smoother + MLE + Taylor benchmark and build JSON output."""
     hp_trend, hp_cycle = hp_filter(series.log_gdp, lamb=lamb)
+    real_rate_hp_trend, _ = hp_filter(series.real_rate, lamb=lamb)
     kf = LocalLevelKalmanFilter(state_var=q, obs_var=r)
     kf_result = kf.filter(series.real_rate)
     rts_result = kf.smooth(kf_result)
@@ -519,6 +522,7 @@ def build_estimate_payload(
 
     llt_res = llt_mle.result
     return {
+        "metadata": dict(series.metadata),
         "params": {
             "lamb": float(lamb),
             "q": float(q),
@@ -537,6 +541,7 @@ def build_estimate_payload(
             "true_output_gap": [float(x) for x in series.true_output_gap],
             "hp_trend": [float(x) for x in hp_trend],
             "hp_cycle": [float(x) for x in hp_cycle],
+            "real_rate_hp_trend": [float(x) for x in real_rate_hp_trend],
             "filtered_r_star": [float(x) for x in kf_result.a_filt],
             "filtered_r_star_std": [float(x) for x in filt_std],
             "filtered_r_star_upper": [float(x) for x in kf_result.filt_upper_95],
@@ -605,3 +610,59 @@ def build_estimate_payload(
         "residual_diagnostics": residual_diag.to_dict(),
         "diagnostics": diagnostics,
     }
+
+
+CSV_COLUMNS = (
+    "date",
+    "observed",
+    "filtered",
+    "smoothed",
+    "ci_lower",
+    "ci_upper",
+    "taylor_gap",
+)
+
+
+def format_estimate_csv(
+    payload: dict[str, Any],
+    *,
+    ci_mode: str = "smoothed",
+) -> str:
+    """Format an estimate payload as CSV with date, observed, filtered, smoothed, CI bounds, and Taylor gap."""
+    if ci_mode == "filtered":
+        ci_lo_key = "filtered_r_star_lower"
+        ci_hi_key = "filtered_r_star_upper"
+    elif ci_mode == "mle":
+        ci_lo_key = "mle_smoothed_r_star_lower"
+        ci_hi_key = "mle_smoothed_r_star_upper"
+    elif ci_mode == "smoothed":
+        ci_lo_key = "smoothed_r_star_lower"
+        ci_hi_key = "smoothed_r_star_upper"
+    else:
+        raise ValueError(f"Unsupported ci_mode '{ci_mode}'; expected 'smoothed', 'filtered', or 'mle'")
+
+    quarters = payload["quarters"]
+    ser = payload["series"]
+    obs = ser["real_rate"]
+    filt = ser["filtered_r_star"]
+    smooth = ser["smoothed_r_star"]
+    ci_lo = ser[ci_lo_key]
+    ci_hi = ser[ci_hi_key]
+    taylor_gap = ser["taylor_policy_gap"]
+
+    buf = io.StringIO()
+    writer = csv.writer(buf, lineterminator="\n")
+    writer.writerow(CSV_COLUMNS)
+    for i, quarter in enumerate(quarters):
+        writer.writerow(
+            [
+                quarter,
+                f"{float(obs[i]):.6f}",
+                f"{float(filt[i]):.6f}",
+                f"{float(smooth[i]):.6f}",
+                f"{float(ci_lo[i]):.6f}",
+                f"{float(ci_hi[i]):.6f}",
+                f"{float(taylor_gap[i]):.6f}",
+            ]
+        )
+    return buf.getvalue()
