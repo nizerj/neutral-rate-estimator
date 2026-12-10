@@ -15,6 +15,7 @@ from urllib.parse import parse_qs, urlparse
 import webbrowser
 
 from neutral_rate.diagnostics import build_estimate_payload
+from neutral_rate.filters import optimize_local_level_mle
 from neutral_rate.synthetic import DEFAULT_FIXTURE_PATH, MacroSeries, generate_synthetic_macro, load_fixture
 
 WORKBENCH_HTML = """<!DOCTYPE html>
@@ -255,16 +256,25 @@ WORKBENCH_HTML = """<!DOCTYPE html>
         <div class="label">Ljung-Box Q (p-val)</div>
         <div class="value" id="metric-lb">--</div>
       </div>
+      <div class="metric-card">
+        <div class="label">MLE Log-Likelihood</div>
+        <div class="value" id="metric-mle-ll">--</div>
+      </div>
+      <div class="metric-card">
+        <div class="label">Jarque-Bera (p-val)</div>
+        <div class="value" id="metric-jb">--</div>
+      </div>
     </section>
 
     <section class="chart-card">
       <div class="chart-header">
-        <div class="chart-title">1. Ex-Post Real Rate, True r*, and Kalman Filtered r* (&plusmn;1.96&sigma;)</div>
+        <div class="chart-title">1. Ex-Post Real Rate, True r*, Filtered r*, and RTS Smoothed r* (&plusmn;1.96&sigma;)</div>
         <div class="legend">
           <span class="legend-item"><span class="swatch" style="background:#8b9bb0"></span>Real Policy Rate</span>
           <span class="legend-item"><span class="swatch" style="background:#34d399"></span>True Latent r*</span>
           <span class="legend-item"><span class="swatch" style="background:#38bdf8"></span>Filtered r*</span>
-          <span class="legend-item"><span class="swatch-band" style="background:#38bdf8"></span>95% Filtered Band</span>
+          <span class="legend-item"><span class="swatch" style="background:#c084fc"></span>RTS Smoothed r*</span>
+          <span class="legend-item"><span class="swatch-band" style="background:#c084fc"></span>95% Smoothed Band</span>
         </div>
       </div>
       <svg id="chart-rstar" class="chart" viewBox="0 0 960 270" role="img" aria-label="Real policy rate and filtered r-star chart"></svg>
@@ -290,6 +300,17 @@ WORKBENCH_HTML = """<!DOCTYPE html>
         </div>
       </div>
       <svg id="chart-innov" class="chart" viewBox="0 0 960 240" role="img" aria-label="Kalman filter innovations chart"></svg>
+    </section>
+
+    <section class="chart-card">
+      <div class="chart-header">
+        <div class="chart-title">4. Taylor-Rule Nominal Policy-Rate Benchmark vs. Actual Nominal Rate</div>
+        <div class="legend">
+          <span class="legend-item"><span class="swatch" style="background:#8b9bb0"></span>Nominal Policy Rate</span>
+          <span class="legend-item"><span class="swatch" style="background:#f59e0b"></span>Taylor-Rule Benchmark</span>
+        </div>
+      </div>
+      <svg id="chart-taylor" class="chart" viewBox="0 0 960 240" role="img" aria-label="Taylor rule policy rate benchmark chart"></svg>
     </section>
   </main>
 
@@ -435,6 +456,8 @@ WORKBENCH_HTML = """<!DOCTYPE html>
           document.getElementById("metric-ll").textContent = d.log_likelihood.toFixed(2);
           document.getElementById("metric-acf").textContent = d.innovation_lag1_autocorr.toFixed(3);
           document.getElementById("metric-lb").textContent = `${d.ljung_box_q.toFixed(2)} (${d.ljung_box_p_value.toFixed(3)})`;
+          document.getElementById("metric-mle-ll").textContent = d.mle_log_likelihood.toFixed(2);
+          document.getElementById("metric-jb").textContent = `${d.jarque_bera_stat.toFixed(2)} (${d.jarque_bera_p_value.toFixed(3)})`;
 
           const quarters = payload.quarters;
           const ser = payload.series;
@@ -444,9 +467,10 @@ WORKBENCH_HTML = """<!DOCTYPE html>
             [
               { values: ser.real_rate, color: "#8b9bb0", width: 1.4, dash: "3 3" },
               { values: ser.true_r_star, color: "#34d399", width: 2.0 },
-              { values: ser.filtered_r_star, color: "#38bdf8", width: 2.2 }
+              { values: ser.filtered_r_star, color: "#38bdf8", width: 1.8 },
+              { values: ser.smoothed_r_star, color: "#c084fc", width: 2.3 }
             ],
-            { upper: ser.filtered_r_star_upper, lower: ser.filtered_r_star_lower, color: "#38bdf8" }
+            { upper: ser.smoothed_r_star_upper, lower: ser.smoothed_r_star_lower, color: "#c084fc" }
           );
 
           drawChart(
@@ -466,6 +490,15 @@ WORKBENCH_HTML = """<!DOCTYPE html>
             "chart-innov", 960, 240, innovQ,
             [{ values: innovVals, color: "#fb7185", width: 1.8 }],
             { upper: innovUpper, lower: innovLower, color: "#fb7185" }
+          );
+
+          drawChart(
+            "chart-taylor", 960, 240, quarters,
+            [
+              { values: ser.nominal_rate, color: "#8b9bb0", width: 1.6, dash: "3 3" },
+              { values: ser.taylor_nominal_rate, color: "#f59e0b", width: 2.1 }
+            ],
+            null
           );
 
           status.textContent = `Updated (${payload.params.n_quarters} quarters, seed=${payload.params.seed}, lambda=${payload.params.lamb}, q=${payload.params.q}, r=${payload.params.r}).`;
@@ -564,6 +597,15 @@ class DiagnosticRequestHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def _resolve_series(self, seed: int) -> MacroSeries:
+        fixture_seed = int(self.fixture_series.metadata.get("seed", 42))
+        if seed == fixture_seed:
+            return self.fixture_series
+        return generate_synthetic_macro(
+            n_quarters=len(self.fixture_series),
+            seed=seed,
+        )
+
     def do_GET(self) -> None:
         parsed = urlparse(self.path)
         path = parsed.path
@@ -588,14 +630,29 @@ class DiagnosticRequestHandler(BaseHTTPRequestHandler):
                 self._send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
                 return
 
-            if seed == fixture_seed:
-                series = self.fixture_series
-            else:
-                series = generate_synthetic_macro(
-                    n_quarters=len(self.fixture_series),
-                    seed=seed,
-                )
+            series = self._resolve_series(seed)
             payload = build_estimate_payload(series, lamb=lamb, q=q, r=r)
+            self._send_json(HTTPStatus.OK, payload)
+            return
+
+        if path == "/api/mle":
+            query = parse_qs(parsed.query, keep_blank_values=True)
+            try:
+                lamb = _parse_float_param(query, "lamb", 1600.0, allow_zero=True)
+                fixture_seed = int(self.fixture_series.metadata.get("seed", 42))
+                seed = _parse_seed_param(query, default=fixture_seed)
+            except ValueError as exc:
+                self._send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
+                return
+
+            series = self._resolve_series(seed)
+            ll_mle = optimize_local_level_mle(series.real_rate)
+            payload = build_estimate_payload(
+                series,
+                lamb=lamb,
+                q=ll_mle.state_var,
+                r=ll_mle.obs_var,
+            )
             self._send_json(HTTPStatus.OK, payload)
             return
 
